@@ -1,0 +1,108 @@
+
+ai:
+  providers:
+    ollama:
+      url: http://localhost:11434
+      endpoints:
+        chat: /v1/chat/completions
+        embedding: /v1/embeddings
+    bailian:
+      url: https://dashscope.aliyuncs.com
+      api-key: ${BAILIAN_API_KEY:}
+      endpoints:
+        chat: /compatible-mode/v1/chat/completions
+        rerank: /api/v1/services/rerank/text-rerank/text-rerank
+        embedding: /compatible-mode/v1/embeddings
+    aihubmix:
+      url: https://aihubmix.com
+      api-key: ${AIHUBMIX_API_KEY:}
+      endpoints:
+        chat: /v1/chat/completions
+        embedding: /v1/embeddings
+    deepseek:
+      url: https://api.deepseek.com
+      api-key: ${DEEPSEEK_API_KEY:}
+      endpoints:
+        chat: /v1/chat/completions
+    hunyuan:
+      url: https://tokenhub.tencentmaas.com
+      api-key: ${HUNYUAN_API_KEY:}
+      endpoints:
+        chat: /v1/chat/completions
+    kimi:
+      url: https://api.moonshot.cn
+      api-key: ${MOONSHOT_API_KEY:}
+      endpoints:
+        chat: /v1/chat/completions
+
+  selection:
+    failure-threshold: 2
+    open-duration-ms: 30000
+
+  stream:
+    message-chunk-size: 1
+
+  chat:
+    candidates:
+      - id: qwen-plus
+        provider: bailian
+        model: qwen-plus-latest
+      - id: qwen-flash
+        provider: bailian
+        model: qwen-flash
+      - id: qwen3-local
+        provider: ollama
+        model: qwen3:8b-fp16
+      - id: qwen3.8
+        provider: bailian
+        model: qwen3.8-27b
+      - id: gpt-6.1-sol
+        provider: aihubmix
+        model: gpt-6.1-sol
+      - id: deepseek-flash
+        provider: deepseek
+        model: deepseek-flash
+        supports-thinking: true
+      - id: hy4
+        provider: hunyuan
+        model: hy4
+        supports-thinking: true
+      - id: kimi-k3.1-pro
+        provider: kimi
+        model: kimi-k3.1-pro
+        supports-thinking: true
+
+  embedding:
+    default-model: qwen-emb-8b
+    candidates:
+      - id: qwen-emb-8b
+        provider: bailian
+        model: text-embedding-v4
+        dimension: ${rag.default.dimension}
+        priority: 1
+      - id: qwen-emb-local
+        provider: ollama
+        model: qwen3-embedding:8b-fp16
+        dimension: ${rag.default.dimension}
+        priority: 2
+      - id: text-embedding-3-large
+        provider: aihubmix
+        model: text-embedding-3-large
+        dimension: ${rag.default.dimension}
+        priority: 3
+
+  rerank:
+    default-model: qwen3-rerank
+    candidates:
+      - id: qwen3-rerank
+        provider: bailian
+        model: qwen3-rerank
+        priority: 1
+      - id: rerank-noop
+        provider: noop
+        model: noop
+        priority: 100
+
+
+
+# system 登录使用请求头 s-token；当前为内存会话，重启后需重新登录。

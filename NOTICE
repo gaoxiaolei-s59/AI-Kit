@@ -1,0 +1,5 @@
+AI-Kit uses and adapts code from RAgent (https://github.com/nageoffer/ragent).
+The Apache License 2.0 text for the derived material is in licenses/Apache-2.0.txt.
+
+AIModelProperties and ChatRequest were adapted to use AI-Kit's package names,
+Spring configuration, and conversation message types.
