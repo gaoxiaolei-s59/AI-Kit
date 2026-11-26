@@ -8,4 +8,4 @@
 - 在 IDEA 中运行 `org.puregxl.ragent.Main` 时，在运行配置中设置 `RAG_DEFAULT_DIMENSION`，例如 `1024`。
 - 提供商和模型配置在 `src/main/resources/application.yml`。API Key 通过环境变量提供，例如 `BAILIAN_API_KEY`。
 
-部分模型配置和请求类型参考了 [RAgent](https://github.com/nageoffer/ragent)。许可证和来源见 [NOTICE](NOTICE)。
+
