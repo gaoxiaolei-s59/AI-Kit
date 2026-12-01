@@ -1,17 +1,11 @@
 package org.puregxl.ragent.chat;
 
-import kotlin.jvm.internal.Ref;
-import lombok.RequiredArgsConstructor;
+import com.google.gson.JsonObject;
 import org.puregxl.ragent.model.ModelProvider;
-import org.puregxl.ragent.model.ModelTarget;
-import org.puregxl.ragent.model.ModelTargetProvider;
 import org.springframework.stereotype.Service;
 
 @Service
-@RequiredArgsConstructor
-public class BaiLianChatClient implements ChatClient{
-
-    private ModelTargetProvider modelTargetProvider;
+public class BaiLianChatClient extends AbstractOpenAIStyleChatClient {
 
     @Override
     public String provider() {
@@ -19,8 +13,10 @@ public class BaiLianChatClient implements ChatClient{
     }
 
     @Override
-    public String chat(ChatRequest request, ModelTarget modelTarget){
-        return "";
+    protected void customizeRequestBody(JsonObject payload, ChatRequest request) {
+        if (request.getTopK() != null) {
+            payload.addProperty("top_k", request.getTopK());
+        }
     }
 
 }

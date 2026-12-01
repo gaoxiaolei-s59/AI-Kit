@@ -5,7 +5,9 @@ import org.puregxl.ragent.config.AIModelProperties;
 import org.springframework.stereotype.Component;
 
 
+import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -23,6 +25,21 @@ public class ModelTargetProvider {
     public List<ModelTarget> selectChatCandidates(ModelProvider modelProvider) {
         return aiModelProperties.getChat().getCandidates().stream()
                 .filter(candidate -> modelProvider.getId().equals(candidate.getProvider()))
+                .map(this::toModelTarget)
+                .toList();
+    }
+
+    public List<ModelTarget> selectChatCandidates(boolean thinking) {
+        AIModelProperties.ModelGroup chat = aiModelProperties.getChat();
+        String preferredModel = thinking ? chat.getDeepThinkingModel() : chat.getDefaultModel();
+        return chat.getCandidates().stream()
+                .filter(candidate -> Boolean.TRUE.equals(candidate.getEnabled()))
+                .filter(candidate -> !thinking || Boolean.TRUE.equals(candidate.getSupportsThinking()))
+                .filter(candidate -> aiModelProperties.getProviders().get(candidate.getProvider()) != null)
+                .sorted(Comparator.comparing((AIModelProperties.ModelCandidate candidate) ->
+                                !Objects.equals(preferredModel, candidate.getId()))
+                        .thenComparing(AIModelProperties.ModelCandidate::getPriority,
+                                Comparator.nullsLast(Comparator.naturalOrder())))
                 .map(this::toModelTarget)
                 .toList();
     }
